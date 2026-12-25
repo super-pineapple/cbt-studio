@@ -21,6 +21,7 @@ jobs:
           cd ..
           npm install
           npx cap add android
+          cp -r res/. android/app/src/main/res/
           mkdir -p ~/.android && cp debug.keystore ~/.android/
           cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
